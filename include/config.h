@@ -5,7 +5,7 @@
 #define FEED_REGION "odesa"
 #define DEFAULT_GROUP "3.1"  // changeable at runtime with /group
 
-#define FETCH_INTERVAL_MS (5UL * 60 * 1000)  // GitHub raw caches for 5 min anyway
+#define FETCH_INTERVAL_MS (2UL * 60 * 1000)  // unchanged polls cost a tiny 304 reply (ETag)
 #define TG_POLL_INTERVAL_MS (20UL * 1000)    // how often to check for /commands
 #define REMINDER_LEAD_SEC (30 * 60)          // "outage in 30 min"
 #define STALE_AFTER_SEC (60 * 60)            // warn once if the mirror stops updating
