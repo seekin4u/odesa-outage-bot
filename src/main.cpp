@@ -225,7 +225,17 @@ void setup() {
 
 void loop() {
   updateLed();
-  if (!ensureWifi() || !clockValid()) { delay(100); return; }
+  static uint32_t waitLogMs = 0;
+  bool wifi = ensureWifi();
+  if (!wifi || !clockValid()) {
+    if (millis() - waitLogMs > 3000) {
+      waitLogMs = millis();
+      if (!wifi) Serial.printf("[wifi] connecting to \"%s\", status %d\n", WIFI_SSID, (int)WiFi.status());
+      else Serial.println("[time] waiting for NTP");
+    }
+    delay(100);
+    return;
+  }
 
   static bool started = false;
   if (!started) {

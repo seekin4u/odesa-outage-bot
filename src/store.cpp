@@ -10,7 +10,7 @@ static State saved;
 
 void loadState(State& s) {
   Preferences p;
-  p.begin("outage", true);
+  p.begin("outage", false);  // read-write: creates the namespace on first boot
   bool ok = p.getBytesLength("st") == sizeof(State) && p.getBytes("st", &s, sizeof(State)) == sizeof(State) &&
             s.version == kVersion;
   p.end();
