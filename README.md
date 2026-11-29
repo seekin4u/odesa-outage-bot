@@ -66,7 +66,7 @@ A good boot looks like this:
 [boot] Odesa outage bot
 [boot] group 3.1
 [time] waiting for NTP
-[boot] online, IP 192.168.1.6
+[boot] online, IP 192.168.1.23
 [feed] 200, 1 day(s), mirror 4 хв тому, DTEK 28.11.2026 09:33
 [tg] sent: 📅 Графік · Черга 3.1
 ```
