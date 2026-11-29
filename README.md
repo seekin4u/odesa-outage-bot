@@ -80,7 +80,7 @@ A good boot looks like this:
 | stuck on `[time] waiting for NTP` | Network blocks time servers (NTP, UDP 123) | Try a phone hotspot to confirm |
 | `[tg] FAILED`, `HTTP 400` | Wrong chat ID | Check `chat.id` again, keep the minus |
 | `[tg] FAILED`, `HTTP 401` / `403` | Wrong token, or bot not in the chat or not an admin | Check the token; re-add the bot |
-| `[feed] error: …` | Mirror down or data incomplete | The board keeps the last good data and retries; you get a warning if it's stale for 1 h |
+| `[feed] error: …` | Mirror down or data incomplete | The board keeps the last good data and retries; you get one warning if it's stale for 4 h |
 
 "Bot has no access to messages" in a group means privacy mode is on. Notifications still work. For
 plain `/status` in a group: @BotFather → Bot Settings → Group Privacy → Off, then remove and re-add
@@ -108,7 +108,8 @@ In [`include/config.h`](include/config.h); reflash after changing:
 | `DEFAULT_GROUP` | `3.1` | Subgroup used on first boot |
 | `FETCH_INTERVAL_MS` | 2 min | How often to check the feed |
 | `REMINDER_LEAD_SEC` | 30 min | How early to send the reminder |
-| `STALE_AFTER_SEC` | 1 h | Warn if the mirror stops updating |
+| `STALE_WARNING` | 1 | 0 = never send the "data not updated" warning |
+| `STALE_AFTER_SEC` | 4 h | Warn once if the mirror stops updating this long |
 | `FORWARD_ATTENTION` | 0 | 1 = also forward DTEK's announcement banner |
 | `BOOT_MESSAGE` | 0 | 1 = post "bot started" on each boot (≈ "power is back") |
 

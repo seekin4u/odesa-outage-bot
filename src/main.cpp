@@ -130,15 +130,16 @@ static void processChanges() {
   }
 #endif
 
-  // Stale mirror: warn once, and once more when it recovers.
+  // Stale mirror: warn once per stale period; recovery is silent (see /status).
   bool stale = now - feed.lastUpdated > STALE_AFTER_SEC;
+#if STALE_WARNING
   if (stale && !st.staleWarned) {
     if (send("⚠️ Дані про графік не оновлювалися " + ago(feed.lastUpdated) +
              ". Зміни можуть приходити із запізненням."))
       st.staleWarned = 1;
-  } else if (!stale && st.staleWarned) {
-    if (send("✅ Дані про графік знову оновлюються.")) st.staleWarned = 0;
   }
+#endif
+  if (!stale) st.staleWarned = 0;
   saveState(st);
 }
 
