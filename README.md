@@ -8,7 +8,7 @@ and posts to Telegram:
 
 It shows the planned schedule only. It does not check whether you actually have power.
 
-Data source: [Baskerville42/outage-data-ua](https://github.com/Baskerville42/outage-data-ua), a
+Data source: [uapowerguardkit/outage-data-ua](https://github.com/uapowerguardkit/outage-data-ua), a
 third-party mirror that scrapes DTEK's website; it is not an official DTEK API. The board checks it
 every 2 minutes, but GitHub can cache the file for up to 5 minutes, so a change can take that long
 to arrive.
