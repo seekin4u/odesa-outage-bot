@@ -1,7 +1,7 @@
 // Non-secret settings. Secrets live in secrets.h (git-ignored), see secrets.h.example.
 #pragma once
 
-#define FEED_URL "https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/odesa.json"
+#define FEED_URL "https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json"
 #define FEED_REGION "odesa"
 #define DEFAULT_GROUP "3.1"  // changeable at runtime with /group
 
